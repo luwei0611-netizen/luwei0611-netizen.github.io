@@ -1,0 +1,478 @@
+/* ── Prototype Archive Interlude ───────────────────────────── */
+
+.pa {
+  --pa-bg: #17191a;
+  --pa-charcoal: #121416;
+  --pa-ivory: #f2ebdd;
+  --pa-ivory-muted: rgba(242, 235, 221, 0.72);
+  --pa-amber: #d39a45;
+  --pa-teal: #71968d;
+  --pa-matte: #1e2123;
+  --pa-line: rgba(242, 235, 221, 0.12);
+  position: relative;
+  background: linear-gradient(180deg, var(--pa-charcoal) 0%, var(--pa-bg) 35%, #1a1c1e 100%);
+  color: var(--pa-ivory);
+  font-family: var(--font-sans, 'Outfit', 'Segoe UI', sans-serif);
+  isolation: isolate;
+  outline: none;
+  overflow-x: hidden;
+}
+
+.pa__atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.pa__atmosphere-warm {
+  position: absolute;
+  inset: 0 0 40% 0;
+  background: radial-gradient(ellipse at 50% 20%, rgba(211, 154, 69, 0.1) 0%, transparent 55%);
+}
+
+.pa__atmosphere-paper {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(242, 235, 221, 0.01) 3px,
+    rgba(242, 235, 221, 0.01) 4px
+  );
+}
+
+.pa__atmosphere-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.pa__shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(4rem, 9vh, 6rem) clamp(1.25rem, 4vw, 2.75rem) clamp(3rem, 6vh, 4rem);
+}
+
+.pa__interlude-mark {
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.pa__interlude-mark.is-entered {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pa__interlude-eyebrow {
+  display: block;
+  margin-bottom: 0.65rem;
+  font-size: clamp(0.875rem, 1vw, 1rem);
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pa-teal);
+}
+
+.pa__interlude-title {
+  margin: 0;
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.pa__intro-text {
+  margin: 0 0 0.75rem;
+  max-width: 44rem;
+  font-size: clamp(1.125rem, 1.35vw, 1.3125rem);
+  line-height: 1.65;
+  color: var(--pa-ivory-muted);
+}
+
+.pa__intro-note {
+  margin: 0 0 2.5rem;
+  max-width: 40rem;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  line-height: 1.6;
+  font-style: italic;
+  color: rgba(242, 235, 221, 0.55);
+}
+
+/* ── Artifact orbit ────────────────────────────────────────── */
+
+.pa-orbit {
+  outline: none;
+}
+
+.pa-orbit:focus-visible {
+  outline: 2px solid var(--pa-amber);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.pa-orbit__stage {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.pa-orbit__nav {
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(35, 38, 40, 0.7);
+  border: 1px solid var(--pa-line);
+  border-radius: 50%;
+  color: var(--pa-ivory);
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.pa-orbit__nav:hover,
+.pa-orbit__nav:focus-visible {
+  border-color: var(--pa-amber);
+  background: rgba(211, 154, 69, 0.12);
+  outline: 2px solid var(--pa-amber);
+  outline-offset: 2px;
+}
+
+.pa-orbit__artwork-wrap {
+  position: relative;
+  height: clamp(320px, 62vh, 68vh);
+  min-height: 280px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.pa-orbit__slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateX(0) scale(0.92);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+
+.pa-orbit__slide.is-current {
+  opacity: 1;
+  transform: translateX(var(--drag, 0)) scale(1);
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.pa-orbit__slide.is-prev {
+  opacity: 0.25;
+  transform: translateX(calc(-55% + var(--drag, 0))) scale(0.75);
+  z-index: 1;
+}
+
+.pa-orbit__slide.is-next {
+  opacity: 0.25;
+  transform: translateX(calc(55% + var(--drag, 0))) scale(0.75);
+  z-index: 1;
+}
+
+.pa-orbit--reduced .pa-orbit__slide {
+  transition: opacity 0.2s ease;
+}
+
+.pa-orbit--reduced .pa-orbit__slide.is-prev,
+.pa-orbit--reduced .pa-orbit__slide.is-next {
+  display: none;
+}
+
+.pa-orbit__artwork-btn {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: var(--pa-matte);
+  border-radius: 4px;
+  cursor: zoom-in;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.pa-orbit__artwork-btn:focus-visible {
+  outline: 2px solid var(--pa-amber);
+  outline-offset: 3px;
+}
+
+.pa-orbit__image {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+}
+
+.pa-orbit__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.pa-orbit__counter {
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  color: var(--pa-amber);
+}
+
+.pa-orbit__label {
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.pa-orbit__descriptor {
+  flex: 1 1 100%;
+  font-size: clamp(0.9375rem, 1vw, 1rem);
+  color: var(--pa-ivory-muted);
+  letter-spacing: 0.04em;
+}
+
+.pa-orbit__expand {
+  min-height: 44px;
+  padding: 0.6rem 1.1rem;
+  background: transparent;
+  border: 1px solid rgba(211, 154, 69, 0.45);
+  border-radius: 3px;
+  color: var(--pa-amber);
+  font-size: clamp(0.875rem, 0.95vw, 1rem);
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.pa-orbit__expand:hover,
+.pa-orbit__expand:focus-visible {
+  background: rgba(211, 154, 69, 0.12);
+  outline: 2px solid var(--pa-amber);
+  outline-offset: 2px;
+}
+
+.pa-orbit__rail {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 0;
+}
+
+.pa-orbit__node {
+  min-width: 44px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(35, 38, 40, 0.6);
+  border: 1.5px solid var(--pa-line);
+  border-radius: 50%;
+  color: var(--pa-ivory-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.pa-orbit__node:hover,
+.pa-orbit__node:focus-visible {
+  border-color: rgba(211, 154, 69, 0.5);
+  outline: 2px solid var(--pa-amber);
+  outline-offset: 2px;
+}
+
+.pa-orbit__node.is-active {
+  border-color: var(--pa-amber);
+  background: rgba(211, 154, 69, 0.15);
+  color: var(--pa-ivory);
+  box-shadow: 0 0 12px rgba(211, 154, 69, 0.2);
+}
+
+.pa-orbit__node.is-active::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pa-amber);
+  bottom: -10px;
+}
+
+.pa-orbit__node {
+  position: relative;
+}
+
+/* Mobile: horizontal selector strip */
+@media (max-width: 640px) {
+  .pa-orbit__stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    justify-items: center;
+  }
+
+  .pa-orbit__nav--prev {
+    grid-row: 2;
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .pa-orbit__nav--next {
+    grid-row: 2;
+    grid-column: 1;
+    justify-self: end;
+  }
+
+  .pa-orbit__artwork-wrap {
+    grid-row: 1;
+    grid-column: 1;
+    width: 100%;
+    height: clamp(280px, 50vh, 55vh);
+  }
+
+  .pa-orbit__rail {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    padding: 0.75rem 0;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+}
+
+/* ── Fullscreen viewer ───────────────────────────────────── */
+
+.pa-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pa-viewer__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 14, 16, 0.92);
+  border: none;
+  cursor: pointer;
+}
+
+.pa-viewer__panel {
+  position: relative;
+  z-index: 1;
+  max-width: min(95vw, 1200px);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.pa-viewer__close {
+  align-self: flex-end;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  background: rgba(35, 38, 40, 0.9);
+  border: 1px solid var(--pa-line);
+  border-radius: 3px;
+  color: var(--pa-ivory);
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+}
+
+.pa-viewer__close:hover,
+.pa-viewer__close:focus-visible {
+  border-color: var(--pa-amber);
+  outline: 2px solid var(--pa-amber);
+  outline-offset: 2px;
+}
+
+.pa-viewer__image {
+  max-width: 100%;
+  max-height: calc(92vh - 5rem);
+  object-fit: contain;
+  background: var(--pa-matte);
+  border-radius: 4px;
+}
+
+.pa-viewer__label {
+  margin: 0;
+  font-size: clamp(1rem, 1.15vw, 1.125rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--pa-ivory-muted);
+}
+
+/* ── Closing ───────────────────────────────────────────────── */
+
+.pa-closing {
+  position: relative;
+  z-index: 1;
+  padding: clamp(3rem, 8vh, 5rem) clamp(1.25rem, 4vw, 2.75rem);
+  border-top: 1px solid var(--pa-line);
+  background: linear-gradient(180deg, transparent 0%, rgba(12, 14, 16, 0.5) 50%);
+}
+
+.pa-closing__copy {
+  max-width: 1400px;
+  margin: 0 auto 2.5rem;
+}
+
+.pa-closing__main {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--pa-ivory);
+}
+
+.pa-closing__bridge {
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  line-height: 1.6;
+  color: var(--pa-ivory-muted);
+  font-style: italic;
+}
+
+.pa-closing__nav {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@supports not (font-weight: 650) {
+  .pa__interlude-eyebrow,
+  .pa-orbit__counter {
+    font-weight: 700;
+  }
+}

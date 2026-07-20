@@ -1,0 +1,643 @@
+/* ── Epilogue — The Person Behind the System ───────────────── */
+
+.ep {
+  --ep-bg: #121416;
+  --ep-charcoal: #17191a;
+  --ep-ivory: #f2ebdd;
+  --ep-ivory-muted: rgba(242, 235, 221, 0.72);
+  --ep-amber: #d39a45;
+  --ep-teal: #71968d;
+  --ep-line: rgba(242, 235, 221, 0.14);
+  --ep-body-max: 580px;
+  position: relative;
+  min-height: 100svh;
+  background: var(--ep-bg);
+  color: var(--ep-ivory);
+  font-family: var(--font-sans, 'Outfit', 'Segoe UI', sans-serif);
+  isolation: isolate;
+  outline: none;
+  overflow-x: hidden;
+}
+
+/* ── Atmosphere ────────────────────────────────────────────── */
+
+.ep__atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ep__atmosphere-warm {
+  position: absolute;
+  inset: -10% 0 45% 0;
+  background: radial-gradient(
+    ellipse at 55% 18%,
+    rgba(211, 154, 69, 0.14) 0%,
+    transparent 58%
+  );
+  animation: ep-atmosphere 18s ease-in-out infinite alternate;
+}
+
+.ep__atmosphere-teal {
+  position: absolute;
+  inset: 40% -5% 0 20%;
+  background: radial-gradient(
+    ellipse at 60% 55%,
+    rgba(113, 150, 141, 0.08) 0%,
+    transparent 52%
+  );
+  animation: ep-atmosphere 22s ease-in-out infinite alternate-reverse;
+}
+
+.ep__atmosphere-paper {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(242, 235, 221, 0.035) 0%, transparent 20%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(242, 235, 221, 0.012) 3px,
+      rgba(242, 235, 221, 0.012) 4px
+    );
+  opacity: 0.45;
+}
+
+.ep__atmosphere-horizon {
+  position: absolute;
+  inset: 50% 0 0 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(242, 235, 221, 0.04) 100%);
+}
+
+.ep__atmosphere-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes ep-atmosphere {
+  from { opacity: 0.75; transform: translateY(0); }
+  to { opacity: 1; transform: translateY(-1.5%); }
+}
+
+.ep--reduced .ep__atmosphere-warm,
+.ep--reduced .ep__atmosphere-teal {
+  animation: none;
+}
+
+/* ── Constellation ─────────────────────────────────────────── */
+
+.ep-constellation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.55;
+}
+
+.ep-constellation__line {
+  stroke: rgba(242, 235, 221, 0.12);
+  stroke-width: 1;
+  stroke-dasharray: 6 4;
+}
+
+.ep-constellation__line--4 {
+  stroke: rgba(211, 154, 69, 0.35);
+}
+
+.ep-constellation__node {
+  fill: rgba(242, 235, 221, 0.35);
+}
+
+.ep-constellation__node--mid {
+  fill: rgba(113, 150, 141, 0.5);
+}
+
+.ep-constellation__node--warm {
+  fill: var(--ep-amber);
+  filter: drop-shadow(0 0 12px rgba(211, 154, 69, 0.45));
+}
+
+.ep-constellation--reduced .ep-constellation__line {
+  stroke-dasharray: none;
+}
+
+/* ── Cursor light (reduced intensity) ──────────────────────── */
+
+.ep-cursor-root {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.ep-cursor-light {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.ep-cursor-light__ambient {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 180px;
+  height: 180px;
+  margin: -90px 0 0 -90px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(211, 154, 69, 0.08) 0%,
+    transparent 70%
+  );
+}
+
+.ep-cursor-light__core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(211, 154, 69, 0.12) 0%,
+    transparent 75%
+  );
+}
+
+/* ── Shell & layout ────────────────────────────────────────── */
+
+.ep__shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: clamp(5rem, 10vh, 7rem) clamp(1.5rem, 4vw, 3rem) clamp(3rem, 6vh, 4rem);
+  min-height: calc(100svh - 5rem);
+  display: flex;
+  align-items: center;
+}
+
+.ep__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 48%) minmax(0, 44%);
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+  width: 100%;
+  overflow: visible;
+}
+
+/* ── Narrative column ──────────────────────────────────────── */
+
+.ep__narrative {
+  max-width: var(--ep-body-max);
+}
+
+.ep__chapter-mark {
+  margin: 0 0 1.25rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.ep__chapter-mark.is-entered {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ep__chapter-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ep__chapter-line {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ep__chapter-line-bar {
+  display: block;
+  width: 2.5rem;
+  height: 2px;
+  background: var(--ep-amber);
+}
+
+.ep__chapter-line-dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ep-amber);
+}
+
+.ep__chapter-eyebrow {
+  font-size: clamp(0.875rem, 1vw, 1rem);
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ep-amber);
+}
+
+.ep__chapter-title {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.ep__headline {
+  margin: 0 0 1.75rem;
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(2.75rem, 5.5vw, 5.375rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+}
+
+.ep__body {
+  margin-bottom: 1.75rem;
+}
+
+.ep__paragraph {
+  margin: 0 0 1rem;
+  max-width: var(--ep-body-max);
+  font-size: clamp(1.0625rem, 1.25vw, 1.3125rem);
+  line-height: 1.65;
+  color: var(--ep-ivory-muted);
+}
+
+.ep__identity {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ep__identity-item {
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--ep-teal);
+  background: rgba(35, 38, 40, 0.45);
+}
+
+.ep__identity-label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: clamp(0.9375rem, 1vw, 1.0625rem);
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  color: var(--ep-amber);
+}
+
+.ep__identity-note {
+  font-size: clamp(1.0625rem, 1.2vw, 1.1875rem);
+  line-height: 1.5;
+  color: var(--ep-ivory-muted);
+}
+
+.ep__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin-bottom: 2rem;
+}
+
+.ep__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.75rem 1.35rem;
+  font-size: clamp(0.9375rem, 1vw, 1.0625rem);
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.ep__cta--primary {
+  background: rgba(211, 154, 69, 0.18);
+  border: 1.5px solid var(--ep-amber);
+  color: var(--ep-ivory);
+}
+
+.ep__cta--primary:hover,
+.ep__cta--primary:focus-visible {
+  background: rgba(211, 154, 69, 0.28);
+  outline: 2px solid var(--ep-amber);
+  outline-offset: 3px;
+}
+
+.ep__cta--secondary {
+  background: transparent;
+  border: 1.5px solid rgba(113, 150, 141, 0.5);
+  color: var(--ep-ivory);
+}
+
+.ep__cta--secondary:hover,
+.ep__cta--secondary:focus-visible {
+  border-color: var(--ep-teal);
+  background: rgba(113, 150, 141, 0.1);
+  outline: 2px solid var(--ep-teal);
+  outline-offset: 3px;
+}
+
+.ep__closing p {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--ep-ivory-muted);
+  font-style: italic;
+}
+
+.ep__closing-accent {
+  color: var(--ep-ivory);
+  font-style: normal;
+  font-family: var(--font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+}
+
+/* ── Portrait & character file ─────────────────────────────── */
+
+.ep__visual {
+  position: relative;
+  min-height: 420px;
+  overflow: visible;
+}
+
+.ep-portrait {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding-bottom: 0.5rem;
+  overflow: visible;
+}
+
+.ep-portrait__frame {
+  position: relative;
+  z-index: 1;
+  /* Reserve lower-right corner for CV card — keeps face zone clear */
+  margin-right: clamp(0.5rem, 2vw, 1rem);
+}
+
+.ep-portrait__amber-ring {
+  position: absolute;
+  inset: -4% -6% -4% -6%;
+  width: calc(100% + 12%);
+  height: calc(100% + 8%);
+  color: var(--ep-amber);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ep-portrait__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(68vh, 620px);
+  object-fit: cover;
+  object-position: center 12%;
+  border-radius: 2px;
+  background: var(--ep-charcoal);
+}
+
+.ep-character-file {
+  position: absolute;
+  z-index: 3;
+  /* Anchor below face zone — lower-right shoulder / outer edge only */
+  top: 62%;
+  right: clamp(-22%, -5.5rem, -12%);
+  bottom: auto;
+  width: min(200px, 42%);
+  max-width: 200px;
+  padding: 0.65rem 0.75rem 0.75rem;
+  background: rgba(242, 235, 221, 0.06);
+  border: 1.5px solid rgba(211, 154, 69, 0.35);
+  border-radius: 4px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  color: var(--ep-ivory);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transform-origin: bottom right;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ep-character-file:hover,
+.ep-character-file:focus-visible {
+  border-color: var(--ep-amber);
+  box-shadow: 0 16px 40px rgba(211, 154, 69, 0.2), 0 12px 32px rgba(0, 0, 0, 0.4);
+  outline: 2px solid var(--ep-amber);
+  outline-offset: 3px;
+}
+
+.ep-character-file__label {
+  font-size: clamp(0.6875rem, 0.75vw, 0.8125rem);
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  color: var(--ep-amber);
+}
+
+.ep-character-file__preview {
+  background: #1e2123;
+  border-radius: 2px;
+  overflow: hidden;
+  padding: 0.25rem;
+}
+
+.ep-character-file__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.ep-character-file__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ep-character-file__title {
+  font-size: clamp(0.8125rem, 0.9vw, 0.9375rem);
+  font-weight: 650;
+  letter-spacing: 0.1em;
+}
+
+.ep-character-file__icon {
+  font-size: 1rem;
+  color: var(--ep-amber);
+}
+
+.ep-character-file__caption {
+  font-size: clamp(0.75rem, 0.82vw, 0.875rem);
+  color: var(--ep-ivory-muted);
+  letter-spacing: 0.04em;
+}
+
+.ep-character-file__hover-action {
+  font-size: clamp(0.6875rem, 0.75vw, 0.8125rem);
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  color: var(--ep-amber);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.ep-character-file:hover .ep-character-file__hover-action,
+.ep-character-file:focus-visible .ep-character-file__hover-action {
+  opacity: 1;
+}
+
+/* ── Resolution nav ────────────────────────────────────────── */
+
+.ep-resolution {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--ep-line);
+  background: linear-gradient(180deg, transparent 0%, rgba(12, 14, 16, 0.45) 50%);
+}
+
+.ep-resolution__nav {
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+
+/* Shorter / narrower desktops (e.g. 1366 × 768) */
+@media (max-width: 1440px) and (min-width: 1025px) {
+  .ep-character-file {
+    top: 64%;
+    right: clamp(-26%, -6.5rem, -16%);
+    width: min(185px, 38%);
+    max-width: 185px;
+  }
+}
+
+@media (max-height: 820px) and (min-width: 1025px) {
+  .ep-portrait__image {
+    max-height: min(58vh, 520px);
+  }
+
+  .ep-character-file {
+    top: 66%;
+    right: clamp(-28%, -7rem, -18%);
+    width: min(170px, 36%);
+    max-width: 170px;
+    padding: 0.55rem 0.65rem 0.65rem;
+  }
+
+  .ep-character-file__preview {
+    padding: 0.15rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .ep__layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .ep__narrative {
+    order: 1;
+    max-width: none;
+  }
+
+  .ep__visual {
+    order: 2;
+    min-height: auto;
+  }
+
+  .ep-portrait {
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 0;
+  }
+
+  .ep-portrait__frame {
+    margin-right: 0;
+    width: 100%;
+  }
+
+  .ep-character-file {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    top: auto;
+    width: min(300px, 100%);
+    max-width: 300px;
+    margin: 1.25rem auto 0;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ep__shell {
+    padding-top: clamp(4rem, 8vh, 5.5rem);
+    align-items: flex-start;
+  }
+
+  .ep__actions {
+    flex-direction: column;
+  }
+
+  .ep__cta {
+    width: 100%;
+  }
+
+  .ep-portrait__image {
+    max-height: 55vh;
+    object-position: center 15%;
+  }
+
+  .ep-character-file {
+    width: 100%;
+    max-width: none;
+    margin-top: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ep__chapter-mark {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@supports not (font-weight: 650) {
+  .ep__chapter-eyebrow,
+  .ep__identity-label,
+  .ep__cta,
+  .ep-character-file__label {
+    font-weight: 700;
+  }
+}
